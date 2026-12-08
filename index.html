@@ -59,32 +59,40 @@
     .result[hidden] { display: none; }
     @media (max-width: 760px) { .hero { display: block; } .workspace { grid-template-columns: 1fr; gap: 20px; } .hero-note { max-width: none; margin-top: 20px; padding: 0 0 0 17px; } .guide-panel { min-height: auto; padding: 25px; } .form-panel { padding: 25px 20px; } }
     @media (max-width: 500px) { body { padding: 22px 14px; } .topbar { margin-bottom: 32px; } .course-tag { display: none; } h1 { font-size: 3.1rem; } .form-row { grid-template-columns: 1fr; gap: 0; } .workspace { padding: 10px; border-radius: 20px; } .site-footer { align-items: start; flex-direction: column; gap: 14px; } .footer-credit { text-align: left; } }
-    /* Final product pass: quiet application styling with emphasis on the task. */
-    body { padding: 24px 20px; background: #f3f6f5; }
-    .shell { width: min(100%, 900px); }
-    .topbar { margin-bottom: 30px; padding-bottom: 18px; border-bottom: 1px solid #dce5e2; }
-    .brand { letter-spacing: .04em; text-transform: none; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal); }
-    .hero { margin-bottom: 20px; }
-    .hero .eyebrow { margin-bottom: 8px; }
-    h1 { font-size: clamp(2rem, 5vw, 3.15rem); letter-spacing: -.045em; }
-    .intro { margin-top: 10px; font-size: .95rem; }
-    .hero-note { max-width: 230px; font-size: .82rem; }
-    .workspace { gap: 0; padding: 0; overflow: hidden; border: 1px solid #d5e0dd; border-radius: 14px; background: #fff; box-shadow: 0 12px 28px rgba(17,45,53,.08); }
-    .guide-panel { min-height: 0; padding: 26px; border-radius: 0; background: #f8fbfa; color: var(--ink); border-right: 1px solid #dce5e2; }
-    .guide-panel .eyebrow { color: var(--teal); }
-    .guide-panel h2 { font-size: 1.45rem; }
-    .guide-panel p { color: var(--muted); font-size: .88rem; }
-    .formula { margin-top: 14px; padding: 13px; border: 1px solid #d8e6e2; border-radius: 8px; color: var(--ink); background: #fff; font-size: .82rem; }
-    .formula span { color: var(--teal-dark); }
-    .form-panel { padding: 26px; border: 0; border-radius: 0; }
-    .form-heading { margin-bottom: 22px; }
-    .form-heading h2 { font-size: 1.35rem; }
-    input, select { min-height: 48px; border-radius: 8px; }
-    button { min-height: 48px; border-radius: 8px; }
-    .result { border-radius: 8px; }
-    .footer-note { margin-top: 14px; }
-    .site-footer { margin-top: 22px; padding-top: 18px; }
+    /* Final product pass: a clear, compact dashboard-style utility. */
+    :root { --ink: #172033; --muted: #657083; --teal: #2855d9; --teal-dark: #1c3da9; --aqua: #edf2ff; --ivory: #eef2f7; --paper: #ffffff; --line: #d9e0ea; --shadow: 0 18px 42px rgba(24,38,67,.12); }
+    body { padding: 28px 20px; background: #eef2f7; }
+    .shell { width: min(100%, 960px); }
+    .topbar { margin-bottom: 32px; padding: 0 0 20px; border-bottom: 1px solid #d9e0ea; }
+    .brand { letter-spacing: .02em; text-transform: none; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: #172033; }
+    .course-tag { color: #2855d9; }
+    .hero { margin-bottom: 24px; }
+    .hero .eyebrow { margin-bottom: 8px; color: #2855d9; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -.05em; }
+    .intro { margin-top: 11px; font-size: .98rem; }
+    .hero-note { max-width: 250px; border-left-color: #93aaf4; font-size: .84rem; }
+    .workspace { gap: 0; padding: 0; overflow: hidden; border: 1px solid #d5ddea; border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+    .guide-panel { min-height: 430px; padding: 30px; border-radius: 0; background: #2855d9; color: #fff; border-right: 0; }
+    .guide-panel .eyebrow { color: #cdd8ff; }
+    .guide-panel h2 { color: #fff; font-size: 1.65rem; }
+    .guide-panel p { color: #dbe3ff; font-size: .9rem; }
+    .formula { margin-top: 14px; padding: 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; color: #fff; background: rgba(10,29,99,.18); font-size: .84rem; }
+    .formula span { color: #dbe3ff; }
+    .form-panel { padding: 30px; border: 0; border-radius: 0; }
+    .form-heading { margin-bottom: 24px; }
+    .form-heading h2 { font-size: 1.45rem; }
+    .status-dot { background: #35a66f; box-shadow: 0 0 0 5px #e4f6ed; }
+    input, select { min-height: 50px; border-radius: 8px; border-color: #cbd5e1; }
+    input:focus, select:focus { border-color: #2855d9; box-shadow: 0 0 0 4px rgba(40,85,217,.13); }
+    button { min-height: 50px; border-radius: 8px; background: #2855d9; }
+    button:hover { background: #1c3da9; box-shadow: 0 8px 18px rgba(40,85,217,.2); }
+    button:focus-visible { outline-color: #93aaf4; }
+    .result { border-left-color: #2855d9; border-radius: 9px; background: #edf2ff; }
+    .result-label { color: #1c3da9; }
+    .footer-note { margin-top: 15px; }
+    .site-footer { margin-top: 24px; padding-top: 18px; }
+    .footer-links a { color: #1c3da9; }
   </style>
 </head>
 <body>
