@@ -3,6 +3,9 @@ CS 2205 Unit 4 - Temperature Converter
 Project file: index.html
 
 Features demonstrated:
+- Professional responsive interface with a clear study-project identity.
+- Formula guide panel explaining both conversion directions.
+- Accessible labels, focus states, live result messaging, and validation feedback.
 - Celsius-to-Fahrenheit conversion.
 - Fahrenheit-to-Celsius conversion.
 - Convert button handled with a JavaScript submit event listener.

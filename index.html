@@ -3,34 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Temperature Converter | CS 2205 Unit 4</title>
+  <meta name="description" content="A responsive Celsius and Fahrenheit converter created for CS 2205 Unit 4.">
+  <title>Temperature Studio | CS 2205 Unit 4</title>
   <style>
     /* A simple responsive layout keeps the converter readable on small screens. */
-    :root { --ink: #18323a; --teal: #087f7a; --ivory: #f7f3ec; --line: #c9d8d5; --error: #a33b32; }
+    :root { --ink: #112d35; --muted: #60767a; --teal: #087f7a; --teal-dark: #05645f; --aqua: #dff3ef; --ivory: #f7f4ee; --paper: #fffdfa; --line: #d7e1de; --error: #a33b32; --shadow: 0 22px 55px rgba(17,45,53,.13); }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--ivory); color: var(--ink); font-family: Arial, sans-serif; }
-    .converter-card { width: min(100%, 620px); padding: 36px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 32px rgba(24, 50, 58, .12); }
-    .eyebrow { margin: 0 0 8px; color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 0 0 10px; font-size: clamp(2rem, 6vw, 3.2rem); }
-    .intro { margin: 0 0 28px; line-height: 1.6; color: #49636a; }
+    body { min-height: 100vh; margin: 0; padding: 34px 22px; color: var(--ink); background: radial-gradient(circle at 10% 0%, #e4f2ef 0, transparent 30%), var(--ivory); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .shell { width: min(100%, 980px); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--ink); color: white; font-size: .75rem; }
+    .course-tag { color: var(--teal); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 68px; align-items: end; margin-bottom: 34px; }
+    .eyebrow { margin: 0 0 14px; color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { max-width: 620px; margin: 0; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: .98; letter-spacing: -.065em; }
+    .intro { margin: 22px 0 0; max-width: 520px; color: var(--muted); font-size: 1.06rem; line-height: 1.7; }
+    .hero-note { padding: 22px 0 5px 24px; border-left: 2px solid #9bcfc8; color: var(--muted); line-height: 1.65; }
+    .hero-note strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: .88rem; }
+    .workspace { display: grid; grid-template-columns: .72fr 1.28fr; gap: 18px; padding: 18px; border: 1px solid rgba(215,225,222,.95); border-radius: 26px; background: rgba(255,253,250,.75); box-shadow: var(--shadow); }
+    .guide-panel { display: flex; min-height: 470px; flex-direction: column; justify-content: space-between; padding: 30px; border-radius: 18px; background: var(--ink); color: white; }
+    .guide-panel .eyebrow { color: #8ee0d5; }
+    .guide-panel h2 { max-width: 270px; margin: 0; font-size: 2rem; line-height: 1.08; letter-spacing: -.04em; }
+    .guide-panel p { color: #c5d5d6; line-height: 1.65; }
+    .formula { margin-top: 24px; padding: 15px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; color: #e4f3f1; font-size: .9rem; }
+    .formula span { display: block; margin-bottom: 5px; color: #8ee0d5; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .form-panel { padding: 30px 32px 32px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .form-heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 28px; }
+    .form-heading h2 { margin: 0; font-size: 1.75rem; letter-spacing: -.04em; }
+    .status-dot { width: 10px; height: 10px; margin-top: 10px; border-radius: 50%; background: #3cb371; box-shadow: 0 0 0 5px #e8f6ed; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    label { display: block; margin-bottom: 8px; font-weight: 700; }
-    input, select, button { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: inherit; }
-    input:focus, select:focus, button:focus-visible { outline: 3px solid rgba(8, 127, 122, .25); outline-offset: 2px; }
-    button { margin-top: 22px; border: 0; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; transition: transform .2s ease, background .2s ease; }
-    button:hover { background: #066561; transform: translateY(-1px); }
-    .message { min-height: 24px; margin: 18px 0 0; font-weight: 700; }
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
+    input, select, button { width: 100%; min-height: 52px; border-radius: 11px; padding: 13px 15px; font: inherit; }
+    input, select { border: 1px solid #bdcfcc; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s, background .2s; }
+    input::placeholder { color: #9aa9a9; }
+    input:focus, select:focus { outline: none; border-color: var(--teal); background: #fbfffe; box-shadow: 0 0 0 4px rgba(8,127,122,.13); }
+    button { margin-top: 5px; border: 0; background: var(--teal); color: white; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+    button:hover { background: var(--teal-dark); box-shadow: 0 8px 18px rgba(8,127,122,.2); transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #8ee0d5; outline-offset: 3px; }
+    .message { min-height: 24px; margin: 15px 0 0; font-size: .9rem; font-weight: 700; }
     .message.error { color: var(--error); }
-    .result { margin-top: 22px; padding: 18px; border-left: 4px solid var(--teal); background: #edf8f6; border-radius: 8px; }
+    .result { margin-top: 16px; padding: 21px 22px; border-left: 4px solid var(--teal); border-radius: 13px; background: var(--aqua); animation: reveal .3s ease-out; }
+    .result-label { margin: 0 0 8px; color: var(--teal-dark); font-size: .7rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .result p { margin: 0; font-size: 1.25rem; font-weight: 750; }
+    .footer-note { margin: 18px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .result[hidden] { display: none; }
-    @media (max-width: 560px) { .converter-card { padding: 24px; } .form-row { grid-template-columns: 1fr; gap: 14px; } }
+    @media (max-width: 760px) { .hero, .workspace { grid-template-columns: 1fr; gap: 20px; } .hero-note { padding: 0 0 0 17px; } .guide-panel { min-height: auto; padding: 25px; } .form-panel { padding: 25px 20px; } }
+    @media (max-width: 500px) { body { padding: 22px 14px; } .topbar { margin-bottom: 32px; } .course-tag { display: none; } h1 { font-size: 3.1rem; } .form-row { grid-template-columns: 1fr; gap: 0; } .workspace { padding: 10px; border-radius: 20px; } }
   </style>
 </head>
 <body>
-  <main class="converter-card">
-    <p class="eyebrow">CS 2205 Web Programming 1 · Unit 4</p>
-    <h1>Temperature Converter</h1>
-    <p class="intro">Enter a temperature, choose the conversion direction, and select Convert to see the result.</p>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">°</span><span>Temperature Studio</span></div><span class="course-tag">CS 2205 · Unit 4</span></header>
+    <section class="hero" aria-labelledby="page-title"><div><p class="eyebrow">A practical JavaScript study project</p><h1 id="page-title">Make every degree count.</h1><p class="intro">A focused temperature converter for moving clearly between Celsius and Fahrenheit.</p></div><div class="hero-note"><strong>Simple input. Instant clarity.</strong>Choose a direction, enter a value, and the result updates without reloading the page.</div></section>
+    <section class="workspace" aria-label="Temperature conversion workspace">
+      <aside class="guide-panel"><div><p class="eyebrow">How it works</p><h2>Two scales. One clear answer.</h2><p>The converter uses JavaScript functions and conditional logic to select the correct formula.</p><div class="formula"><span>Celsius → Fahrenheit</span>°F = (°C × 9/5) + 32</div><div class="formula"><span>Fahrenheit → Celsius</span>°C = (°F − 32) × 5/9</div></div><p><small>Built as a responsive CS 2205 Unit 4 project.</small></p></aside>
+      <section class="form-panel" aria-labelledby="converter-heading"><div class="form-heading"><div><p class="eyebrow">Conversion tool</p><h2 id="converter-heading">Find the equivalent</h2></div><span class="status-dot" title="Converter ready" aria-label="Converter ready"></span></div>
 
     <form id="converterForm">
       <div class="form-row">
@@ -46,15 +76,15 @@
           </select>
         </div>
       </div>
-      <button type="submit">Convert</button>
+      <button type="submit">Convert temperature</button>
       <p id="message" class="message" role="alert" aria-live="polite"></p>
     </form>
 
     <section id="result" class="result" aria-live="polite" hidden>
-      <strong>Conversion result</strong>
+      <p class="result-label">Conversion result</p>
       <p id="resultText"></p>
     </section>
-  </main>
+      </section></section><p class="footer-note">Enter a number only. Decimal values are supported.</p></main>
 
   <script>
     const converterForm = document.querySelector('#converterForm');
